@@ -1,0 +1,666 @@
+# ColdContext Pre-Install Configuration
+# Comprehensive library collection for AI coding agents
+# Uses zstd compression for minimal file size
+
+version: 1
+
+# Global settings
+settings:
+  # Compression settings
+  compression:
+    algorithm: "zstd"
+    level: 3  # Balance between speed and compression ratio
+    # Estimated sizes (compressed):
+    # - Small docs (< 100 chunks): ~50-200 KB
+    # - Medium docs (100-1000 chunks): ~500 KB - 2 MB
+    # - Large docs (> 1000 chunks): ~2-10 MB
+
+  # Source priority (higher = preferred)
+  source_priority:
+    github: 100      # Source markdown from repo
+    llms_txt: 90     # Structured docs index
+    docs: 80         # HTML crawl of official docs
+    context7: 70     # Context7 API (requires key)
+
+  # Concurrency
+  max_concurrent: 3
+  crawl_delay: 1.0
+
+# Library definitions
+libraries:
+  # ============================================================
+  # WEB FRAMEWORKS & FRONTEND
+  # ============================================================
+  - name: "react"
+    source: "docs"
+    url: "https://react.dev/learn"
+    version: "main"
+    description: "React - A JavaScript library for building user interfaces"
+    tags: ["frontend", "javascript", "ui"]
+
+  - name: "typescript"
+    source: "docs"
+    url: "https://www.typescriptlang.org/docs/"
+    version: "latest"
+    description: "TypeScript - JavaScript with syntax for types"
+    tags: ["language", "javascript", "types"]
+
+  - name: "nodejs"
+    source: "docs"
+    url: "https://nodejs.org/docs/latest/api/"
+    version: "latest"
+    description: "Node.js - JavaScript runtime built on Chrome's V8 engine"
+    tags: ["runtime", "javascript", "server"]
+
+  - name: "nextjs"
+    source: "github"
+    repo: "vercel/next.js"
+    version: "canary"
+    docs_path: "docs"
+    description: "Next.js - The React Framework for Production"
+    tags: ["frontend", "react", "fullstack", "ssr"]
+
+  - name: "playwright"
+    source: "github"
+    repo: "microsoft/playwright"
+    version: "main"
+    docs_path: "docs"
+    description: "Playwright - Reliable end-to-end testing for modern web apps"
+    tags: ["testing", "e2e", "automation", "web"]
+
+  - name: "threejs"
+    source: "docs"
+    url: "https://threejs.org/docs/"
+    version: "main"
+    description: "Three.js - JavaScript 3D Library"
+    tags: ["3d", "graphics", "webgl", "javascript"]
+
+  # ============================================================
+  # PYTHON ECOSYSTEM
+  # ============================================================
+  - name: "python"
+    source: "docs"
+    url: "https://docs.python.org/3/"
+    version: "3"
+    description: "Python Programming Language - Official Documentation"
+    tags: ["language", "stdlib", "reference"]
+
+  - name: "pydantic"
+    source: "github"
+    repo: "pydantic/pydantic"
+    version: "main"
+    docs_path: "docs"
+    description: "Pydantic - Data validation using Python type hints"
+    tags: ["validation", "serialization", "python"]
+
+  - name: "fastapi"
+    source: "github"
+    repo: "tiangolo/fastapi"
+    version: "main"
+    docs_path: "docs/en"
+    description: "FastAPI - Modern, fast web framework for building APIs"
+    tags: ["web", "api", "async", "python"]
+
+  - name: "sqlalchemy"
+    source: "docs"
+    url: "https://docs.sqlalchemy.org/en/20/"
+    version: "2.0"
+    description: "SQLAlchemy - Python SQL Toolkit and ORM"
+    tags: ["orm", "database", "sql", "python"]
+
+  - name: "httpx"
+    source: "github"
+    repo: "encode/httpx"
+    version: "main"
+    docs_path: "docs"
+    description: "HTTPX - Next generation HTTP client for Python"
+    tags: ["http", "async", "client", "python"]
+
+  - name: "rich"
+    source: "docs"
+    url: "https://rich.readthedocs.io/en/stable/"
+    version: "latest"
+    description: "Rich - Rich text and beautiful formatting in the terminal"
+    tags: ["terminal", "formatting", "tui", "python"]
+
+  - name: "click"
+    source: "docs"
+    url: "https://click.palletsprojects.com/en/stable/"
+    version: "latest"
+    description: "Click - Python package for creating beautiful command line interfaces"
+    tags: ["cli", "command-line", "python"]
+
+  - name: "pytest"
+    source: "docs"
+    url: "https://docs.pytest.org/en/stable/"
+    version: "latest"
+    description: "pytest - Framework for writing tests"
+    tags: ["testing", "python"]
+
+  - name: "typer"
+    source: "docs"
+    url: "https://typer.tiangolo.com/"
+    version: "latest"
+    description: "Typer - Build CLI apps with type hints"
+    tags: ["cli", "fastapi", "python"]
+
+  # ============================================================
+  # WEB DOCS & STANDARDS
+  # ============================================================
+  - name: "mdn"
+    source: "docs"
+    url: "https://developer.mozilla.org/en-US/docs/Web"
+    version: "latest"
+    description: "MDN Web Docs - Web technology documentation"
+    tags: ["web", "html", "css", "javascript", "api", "reference"]
+    # Large - consider selective crawling
+
+  - name: "web-standards"
+    source: "github"
+    repo: "whatwg/html"
+    version: "main"
+    docs_path: "."
+    description: "WHATWG HTML Standard"
+    tags: ["html", "standard", "web"]
+
+  # ============================================================
+  # DATABASES
+  # ============================================================
+  - name: "postgresql"
+    source: "docs"
+    url: "https://www.postgresql.org/docs/current/"
+    version: "16"
+    description: "PostgreSQL - Advanced Open Source Relational Database"
+    tags: ["database", "sql", "relational"]
+
+  - name: "sqlite"
+    source: "docs"
+    url: "https://www.sqlite.org/"
+    version: "latest"
+    description: "SQLite - Self-contained, serverless, zero-configuration SQL database engine"
+    tags: ["database", "sql", "embedded"]
+
+  - name: "redis"
+    source: "docs"
+    url: "https://redis.io/docs/latest/"
+    version: "latest"
+    description: "Redis - In-memory data structure store"
+    tags: ["database", "cache", "nosql"]
+
+  # ============================================================
+  # CLOUD & INFRASTRUCTURE
+  # ============================================================
+  - name: "cloudflare"
+    source: "github"
+    repo: "cloudflare/cloudflare-docs"
+    version: "main"
+    docs_path: "content"
+    description: "Cloudflare Docs - Developer documentation for Cloudflare"
+    tags: ["cloud", "edge", "dns", "workers", "cdn"]
+
+  - name: "aws"
+    source: "github"
+    repo: "awsdocs/aws-doc-sdk-examples"
+    version: "main"
+    docs_path: "."
+    description: "AWS Documentation - SDK examples and guides"
+    tags: ["cloud", "aws", "sdk"]
+
+  - name: "docker"
+    source: "docs"
+    url: "https://docs.docker.com/"
+    version: "latest"
+    description: "Docker Documentation - Container platform"
+    tags: ["container", "devops", "containerization"]
+
+  - name: "kubernetes"
+    source: "docs"
+    url: "https://kubernetes.io/docs/home/"
+    version: "latest"
+    description: "Kubernetes Documentation - Container orchestration"
+    tags: ["container", "orchestration", "devops"]
+
+  # ============================================================
+  # SYSTEMS PROGRAMMING
+  # ============================================================
+  - name: "c"
+    source: "docs"
+    url: "https://en.cppreference.com/w/c"
+    version: "c23"
+    description: "C Language Reference - C23 Standard"
+    tags: ["language", "systems", "c"]
+
+  - name: "cpp"
+    source: "docs"
+    url: "https://en.cppreference.com/w/cpp"
+    version: "c++23"
+    description: "C++ Reference - C++23 Standard"
+    tags: ["language", "systems", "cpp"]
+
+  - name: "rust"
+    source: "docs"
+    url: "https://doc.rust-lang.org/"
+    version: "latest"
+    description: "Rust Programming Language Documentation"
+    tags: ["language", "systems", "rust", "memory-safe"]
+
+  - name: "golang"
+    source: "docs"
+    url: "https://go.dev/doc/"
+    version: "latest"
+    description: "Go Programming Language Documentation"
+    tags: ["language", "golang", "concurrency"]
+
+  - name: "zig"
+    source: "docs"
+    url: "https://ziglang.org/documentation/"
+    version: "latest"
+    description: "Zig Programming Language Documentation"
+    tags: ["language", "systems", "zig"]
+
+  - name: "lua"
+    source: "docs"
+    url: "https://www.lua.org/manual/5.4/"
+    version: "5.4"
+    description: "Lua 5.4 Reference Manual"
+    tags: ["language", "scripting", "embedded", "lua"]
+
+  - name: "luajit"
+    source: "github"
+    repo: "LuaJIT/LuaJIT"
+    version: "v2.1"
+    docs_path: "doc"
+    description: "LuaJIT - Just-In-Time Compiler for Lua"
+    tags: ["language", "jit", "lua", "performance"]
+
+  # ============================================================
+  # OPERATING SYSTEMS & SHELLS
+  # ============================================================
+  - name: "linux"
+    source: "docs"
+    url: "https://man7.org/linux/man-pages/"
+    version: "latest"
+    description: "Linux Man Pages - System calls, library functions, commands"
+    tags: ["os", "linux", "syscalls", "man-pages"]
+
+  - name: "linux-kernel"
+    source: "github"
+    repo: "torvalds/linux"
+    version: "main"
+    docs_path: "Documentation"
+    description: "Linux Kernel Documentation"
+    tags: ["os", "kernel", "linux", "drivers"]
+
+  - name: "windows"
+    source: "docs"
+    url: "https://learn.microsoft.com/en-us/windows/win32/"
+    version: "latest"
+    description: "Windows API Documentation - Win32 API, COM, etc."
+    tags: ["os", "windows", "win32", "api"]
+
+  - name: "powershell"
+    source: "docs"
+    url: "https://learn.microsoft.com/en-us/powershell/"
+    version: "7"
+    description: "PowerShell Documentation - Cross-platform shell and scripting"
+    tags: ["shell", "scripting", "windows", "cross-platform"]
+
+  - name: "bash"
+    source: "docs"
+    url: "https://www.gnu.org/software/bash/manual/"
+    version: "5.2"
+    description: "GNU Bash Reference Manual"
+    tags: ["shell", "scripting", "linux", "unix"]
+
+  - name: "zsh"
+    source: "docs"
+    url: "https://zsh.sourceforge.io/Doc/"
+    version: "latest"
+    description: "Zsh Manual - Z Shell Documentation"
+    tags: ["shell", "scripting", "unix"]
+
+  # ============================================================
+  # AI CODING AGENTS & TOOLS
+  # ============================================================
+  - name: "opencode"
+    source: "github"
+    repo: "opencode-ai/opencode"
+    version: "main"
+    docs_path: "docs"
+    description: "OpenCode - AI coding agent"
+    tags: ["ai", "coding-agent", "ide"]
+
+  - name: "pi-agent"
+    source: "docs"
+    url: "https://pi.dev/docs"
+    version: "latest"
+    description: "Pi Coding Agent Documentation"
+    tags: ["ai", "coding-agent", "pi"]
+
+  - name: "claude-code"
+    source: "docs"
+    url: "https://docs.anthropic.com/en/docs/claude-code"
+    version: "latest"
+    description: "Claude Code - Anthropic's AI coding agent"
+    tags: ["ai", "coding-agent", "anthropic"]
+
+  - name: "cursor"
+    source: "docs"
+    url: "https://cursor.com/docs"
+    version: "latest"
+    description: "Cursor - AI-first code editor"
+    tags: ["ai", "ide", "editor"]
+
+  - name: "vscode"
+    source: "docs"
+    url: "https://code.visualstudio.com/docs"
+    version: "latest"
+    description: "Visual Studio Code Documentation"
+    tags: ["ide", "editor", "microsoft"]
+
+  # ============================================================
+  # GRAPHICS & GAME DEV
+  # ============================================================
+  - name: "blender"
+    source: "docs"
+    url: "https://docs.blender.org/api/current/"
+    version: "latest"
+    description: "Blender Python API - 3D modeling and animation"
+    tags: ["3d", "graphics", "python-api", "animation"]
+
+  - name: "godot"
+    source: "docs"
+    url: "https://docs.godotengine.org/en/stable/"
+    version: "4.x"
+    description: "Godot Engine Documentation - 2D/3D Game Engine"
+    tags: ["game-dev", "engine", "gdscript"]
+
+  - name: "unity"
+    source: "docs"
+    url: "https://docs.unity3d.com/Manual/index.html"
+    version: "latest"
+    description: "Unity Engine Documentation"
+    tags: ["game-dev", "engine", "csharp"]
+
+  # ============================================================
+  # MOBILE DEVELOPMENT
+  # ============================================================
+  - name: "flutter"
+    source: "docs"
+    url: "https://docs.flutter.dev/"
+    version: "latest"
+    description: "Flutter - UI Toolkit for natively compiled applications"
+    tags: ["mobile", "ui", "dart", "cross-platform"]
+
+  - name: "react-native"
+    source: "docs"
+    url: "https://reactnative.dev/docs/getting-started"
+    version: "latest"
+    description: "React Native - Build native apps with React"
+    tags: ["mobile", "react", "javascript", "cross-platform"]
+
+  # ============================================================
+  # DATA SCIENCE & ML
+  # ============================================================
+  - name: "numpy"
+    source: "docs"
+    url: "https://numpy.org/doc/stable/"
+    version: "latest"
+    description: "NumPy - Fundamental package for scientific computing"
+    tags: ["data-science", "array", "python", "math"]
+
+  - name: "pandas"
+    source: "docs"
+    url: "https://pandas.pydata.org/docs/"
+    version: "latest"
+    description: "Pandas - Data analysis and manipulation"
+    tags: ["data-science", "dataframe", "python"]
+
+  - name: "pytorch"
+    source: "docs"
+    url: "https://pytorch.org/docs/stable/"
+    version: "latest"
+    description: "PyTorch - Machine Learning Framework"
+    tags: ["ml", "deep-learning", "python", "tensor"]
+
+  - name: "tensorflow"
+    source: "docs"
+    url: "https://www.tensorflow.org/api_docs/python"
+    version: "latest"
+    description: "TensorFlow - End-to-end ML Platform"
+    tags: ["ml", "deep-learning", "python"]
+
+  # ============================================================
+  # BUILD TOOLS & PACKAGE MANAGERS
+  # ============================================================
+  - name: "uv"
+    source: "github"
+    repo: "astral-sh/uv"
+    version: "main"
+    docs_path: "docs"
+    description: "uv - Extremely fast Python package installer and resolver"
+    tags: ["package-manager", "python", "fast"]
+
+  - name: "poetry"
+    source: "docs"
+    url: "https://python-poetry.org/docs/"
+    version: "latest"
+    description: "Poetry - Python dependency management and packaging"
+    tags: ["package-manager", "python", "packaging"]
+
+  - name: "cargo"
+    source: "docs"
+    url: "https://doc.rust-lang.org/cargo/"
+    version: "latest"
+    description: "Cargo - Rust Package Manager"
+    tags: ["package-manager", "rust"]
+
+  - name: "npm"
+    source: "docs"
+    url: "https://docs.npmjs.com/"
+    version: "latest"
+    description: "npm - Node Package Manager"
+    tags: ["package-manager", "javascript", "node"]
+
+  - name: "cmake"
+    source: "docs"
+    url: "https://cmake.org/cmake/help/latest/"
+    version: "latest"
+    description: "CMake - Cross-platform build system"
+    tags: ["build", "c++", "cross-platform"]
+
+  # ============================================================
+  # NETWORKING & PROTOCOLS
+  # ============================================================
+  - name: "http"
+    source: "docs"
+    url: "https://httpwg.org/specs/"
+    version: "latest"
+    description: "HTTP Specifications - RFC 9110, 9111, 9112, etc."
+    tags: ["protocol", "http", "rfc", "web"]
+
+  - name: "websocket"
+    source: "docs"
+    url: "https://websocket.org/"
+    version: "latest"
+    description: "WebSocket Protocol Documentation"
+    tags: ["protocol", "websocket", "real-time"]
+
+  - name: "graphql"
+    source: "docs"
+    url: "https://graphql.org/learn/"
+    version: "latest"
+    description: "GraphQL - Query Language for APIs"
+    tags: ["api", "query-language", "graphql"]
+
+  - name: "grpc"
+    source: "docs"
+    url: "https://grpc.io/docs/"
+    version: "latest"
+    description: "gRPC - High-performance RPC Framework"
+    tags: ["rpc", "protobuf", "microservices"]
+
+  # ============================================================
+  # SECURITY & CRYPTOGRAPHY
+  # ============================================================
+  - name: "openssl"
+    source: "docs"
+    url: "https://www.openssl.org/docs/man3.0/"
+    version: "3.0"
+    description: "OpenSSL - Cryptography and SSL/TLS Toolkit"
+    tags: ["crypto", "ssl", "tls", "security"]
+
+  - name: "jwt"
+    source: "docs"
+    url: "https://jwt.io/introduction"
+    version: "latest"
+    description: "JSON Web Tokens - RFC 7519"
+    tags: ["auth", "token", "security", "web"]
+
+  - name: "oauth2"
+    source: "docs"
+    url: "https://oauth.net/2/"
+    version: "latest"
+    description: "OAuth 2.0 Authorization Framework - RFC 6749"
+    tags: ["auth", "authorization", "security", "web"]
+
+# Pre-install groups for quick setup
+groups:
+  # Core web development
+  web-core:
+    - react
+    - nextjs
+    - playwright
+    - mdn
+    - threejs
+    - typescript
+    - nodejs
+
+  # Python full stack
+  python-full:
+    - python
+    - pydantic
+    - fastapi
+    - sqlalchemy
+    - httpx
+    - rich
+    - click
+    - pytest
+    - typer
+    - numpy
+    - pandas
+
+  # Systems programming
+  systems:
+    - c
+    - cpp
+    - rust
+    - golang
+    - zig
+    - lua
+    - luajit
+
+  # Databases
+  databases:
+    - postgresql
+    - sqlite
+    - redis
+
+  # Cloud & DevOps
+  cloud-devops:
+    - cloudflare
+    - aws
+    - docker
+    - kubernetes
+    - linux
+    - bash
+
+  # AI Coding Agents
+  ai-agents:
+    - opencode
+    - pi-agent
+    - claude-code
+    - cursor
+    - vscode
+
+  # OS & Shells
+  os-shells:
+    - linux
+    - linux-kernel
+    - windows
+    - powershell
+    - bash
+    - zsh
+
+  # Graphics & Game Dev
+  graphics-games:
+    - blender
+    - threejs
+    - godot
+    - unity
+
+  # Everything (warning: large)
+  all:
+    - react
+    - nextjs
+    - playwright
+    - python
+    - pydantic
+    - fastapi
+    - sqlalchemy
+    - httpx
+    - rich
+    - click
+    - pytest
+    - typer
+    - mdn
+    - threejs
+    - postgresql
+    - sqlite
+    - redis
+    - cloudflare
+    - aws
+    - docker
+    - kubernetes
+    - c
+    - cpp
+    - rust
+    - golang
+    - zig
+    - lua
+    - luajit
+    - linux
+    - linux-kernel
+    - windows
+    - powershell
+    - bash
+    - zsh
+    - blender
+    - godot
+    - unity
+    - flutter
+    - react-native
+    - numpy
+    - pandas
+    - pytorch
+    - tensorflow
+    - uv
+    - poetry
+    - cargo
+    - npm
+    - cmake
+    - http
+    - websocket
+    - graphql
+    - grpc
+    - openssl
+    - jwt
+    - oauth2
+    - opencode
+    - pi-agent
+    - claude-code
+    - cursor
+    - vscode
+
+# Compression metadata (populated after install)
+compression_metadata: {}

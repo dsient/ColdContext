@@ -1,0 +1,50 @@
+[project]
+name = "coldcontext"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DSiENT", email = "w.caskey7@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "chonkie>=1.7.0",
+    "click>=8.5.1",
+    "docling>=2.159.0",
+    "fastembed>=0.10.0",
+    "fastmcp>=4.2.10",
+    "filelock>=4.6.1",
+    "flashrank>=0.2.10",
+    "getdocs>=0.2.0",
+    "griffe>=2.4.1",
+    "h2>=4.1.0",
+    "httpx>=0.29.0",
+    "lancedb>=0.42.1",
+    "markdown-it-py>=4.3.0",
+    "markdownify>=1.2.4",
+    "msgspec>=0.23.0",
+    "platformdirs>=4.15.1",
+    "playwright>=1.66.0",
+    "pydantic-settings>=2.16.4",
+    "pysocks>=1.7.1",
+    "pyyaml>=6.0.1",
+    "rich>=15.0.0",
+    "rich-click>=1.9.9",
+    "selectolax>=1.0.2",
+    "sentence-transformers>=6.3.0",
+    "sqlite-vec>=0.1.9",
+    "starlette>=1.10.0",
+    "tenacity>=9.2.1",
+    "trafilatura>=2.4.0",
+    "tree-sitter>=0.26.1",
+    "ultimate-sitemap-parser>=1.8.2",
+    "uvicorn>=0.57.0",
+    "zstandard>=0.22.0",
+]
+
+[project.scripts]
+coldcontext = "coldcontext:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
